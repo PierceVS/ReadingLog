@@ -29,7 +29,7 @@ public class ManageBooks
 
     foreach (BookEntry book in Books)
     {
-      table.AddRow(Markup.Escape(book.Title ?? ""), Markup.Escape(book.Author ?? ""), Markup.Escape(book.Status ?? "unread"));
+      table.AddRow(Markup.Escape(book.Title ?? ""), Markup.Escape(book.Author ?? ""), Markup.Escape(book.Status ?? "Unread"));
     }
 
     AnsiConsole.Write(table);
@@ -123,6 +123,7 @@ public class ManageBooks
 
             break;
         }
+        break;
 
       }
 

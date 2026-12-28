@@ -35,7 +35,7 @@ public class BookStorage
 
     if (!File.Exists(_jsonSaveFilePath)) return [];
 
-    else if (!File.ReadAllText(_jsonSaveFilePath).IsWhiteSpace())
+    else if (!string.IsNullOrWhiteSpace(File.ReadAllText(_jsonSaveFilePath)))
     {
       string jsonText = File.ReadAllText(_jsonSaveFilePath);
       return JsonSerializer.Deserialize<List<BookEntry>>(jsonText, jsonOptions) ?? [];

@@ -11,12 +11,14 @@ AnsiConsole.Clear();
 var panel = new Panel("Reading Log")
 .Border(BoxBorder.Heavy);
 
-AnsiConsole.Write(panel);
+
 
 manageBooks.Books = bookStorage.Load();
 
 while (true)
 {
+  AnsiConsole.Clear();
+  AnsiConsole.Write(panel);
   var choice = AnsiConsole.Prompt(
       new SelectionPrompt<string>()
       .Title("What would you like to do?")
@@ -35,6 +37,7 @@ while (true)
       break;
     case "List Books":
       manageBooks.ListBooks();
+      Console.ReadKey();
       break;
 
     case "Remove a Book":
