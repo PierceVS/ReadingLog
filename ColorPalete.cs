@@ -13,6 +13,8 @@ public static class ColorPalete
   public static readonly string violet = "#CC00FF";
   public static readonly string cyan = "#00FFFF";
   public static readonly string pink = "#FC7272";
-
+  public static readonly string white = "#FFFFFF";
+  public static readonly string black = "#000000";
+  public static readonly string grey = "#737373";
 
 }

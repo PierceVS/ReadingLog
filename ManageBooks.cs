@@ -23,24 +23,48 @@ public class ManageBooks
   {
     var table = new Table();
 
-    table.AddColumn("Title");
-    table.AddColumn("Author");
-    table.AddColumn("Status");
+    table.AddColumn("[bold]Title[/]");
+    table.AddColumn("[bold]Author[/]");
+    table.AddColumn("[bold]Status[/]");
 
     foreach (BookEntry book in Books)
     {
-      table.AddRow(Markup.Escape(book.Title ?? ""), Markup.Escape(book.Author ?? ""), Markup.Escape(book.Status ?? "Unread"));
+
+      string statusColor;
+
+      switch (book.Status)
+      {
+        case "Read":
+          statusColor = ColorPalete.green;
+          break;
+
+        case "Unread":
+          statusColor = ColorPalete.grey;
+          break;
+
+        case "In Progress":
+          statusColor = ColorPalete.violet;
+          break;
+
+        default:
+          statusColor = ColorPalete.grey;
+          break;
+
+      }
+
+
+      table.AddRow(
+         $"[{ColorPalete.cyan}]{Markup.Escape(book.Title ?? "")}[/]",
+          $"{Markup.Escape(book.Author ?? "")}",
+          $"[{statusColor}]{Markup.Escape(book.Status ?? "Unread")}[/]"
+          );
     }
 
     AnsiConsole.Write(table);
 
   }
 
-  static string FormatBookChoice(BookEntry input)
-  {
-    string ouput = $"{Markup.Escape(input.Title ?? "")} - {Markup.Escape(input.Author ?? "")}";
-    return ouput;
-  }
+
 
 
 
@@ -50,22 +74,14 @@ public class ManageBooks
     if (Books.Count == 0) return;
 
 
+    BookEntry target = SelectBook("Select a book to Remove");
 
-    var prompt = new SelectionPrompt<string>()
-      .Title("Which book would you like to remove?");
-
-    foreach (var book in Books)
-    {
-      prompt.AddChoice(FormatBookChoice(book));
-    }
-
-    string target = AnsiConsole.Prompt(prompt);
-
-
+    if (target.Title == "Cancel" && target.Author == "") return;
 
     foreach (BookEntry book in Books)
     {
-      if (target == FormatBookChoice(book))
+
+      if (target == book)
       {
         Books.Remove(book);
         break;
@@ -80,21 +96,15 @@ public class ManageBooks
     if (Books.Count == 0) return;
 
 
-    var prompt = new SelectionPrompt<string>()
-       .Title("Which book would you like to edit?");
+    BookEntry target = SelectBook($"Select a book to [{ColorPalete.green}]Edit[/]");
 
-    foreach (var book in Books)
-    {
-      prompt.AddChoice(FormatBookChoice(book));
-    }
-
-    string target = AnsiConsole.Prompt(prompt);
+    if (target.Title == "Cancel" && target.Author == "") return;
 
 
     foreach (BookEntry book in Books)
     {
 
-      if (target == FormatBookChoice(book))
+      if (target == book)
       {
 
         var field = AnsiConsole.Prompt(
@@ -136,4 +146,30 @@ public class ManageBooks
 
 
   }
+
+
+  public BookEntry SelectBook(string promptTitle)
+  {
+
+    BookEntry cancel = new("Cancel", "");
+    BookEntry target = AnsiConsole.Prompt(
+    new SelectionPrompt<BookEntry>()
+      .Title(promptTitle)
+      .AddChoices(cancel)
+      .AddChoices(Books)
+      .UseConverter(book =>
+        book == cancel
+        ? $"[{ColorPalete.pink}]Cancel[/]"
+        : $"{Markup.Escape(book.Title ?? "")} - {Markup.Escape(book.Author ?? "")}"));
+
+    return target;
+
+
+
+  }
+
+
+
+
+
 }
